@@ -1,6 +1,6 @@
 <?php
-$name = 'Георгий';
-$age = 20;
+    $name = 'Георгий';
+    $age = 20;
 ?>
 <!DOCTYPE html>
 <html lang="ru">
@@ -13,15 +13,15 @@ $age = 20;
 <body>
 	<h1>Переменные и вывод</h1>
 	Меня зовут: <?= $name; ?><br>
-<?php 
-    echo "Меня зовут: $name <br>";
-    echo "Мне $age лет <br>";
+    Мне <?= $age; ?> лет <br>
 
-    echo gettype($name) . "<br>";
-    echo gettype($age) . "<br>";
+    <?= gettype($name); ?><br>
+    <?= gettype($age); ?><br>
 
+    <?php
     unset($name);
-    unset($age);?>
+    unset($age);
+    ?>
 
 </body>
 </html>
