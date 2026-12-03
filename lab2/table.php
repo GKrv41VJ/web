@@ -1,8 +1,8 @@
 <?php
 declare(strict_types=1);
 
-$cols = 10;
-$rows = 10;
+$cols = 3;
+$rows = 7;
 ?>
 <!DOCTYPE html>
 <html lang="ru">
