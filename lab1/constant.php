@@ -11,8 +11,8 @@ define('a_const', 'абвгд');
 <body>
 	<h1>Константы</h1>
 	<?php
-	if (defined('MY_CONST')) {
-		echo MY_CONST . '<br>';
+	if (defined('a_const')) {
+		echo a_const . '<br>';
 	}
 
 	echo PHP_VERSION . '<br>';
