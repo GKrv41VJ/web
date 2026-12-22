@@ -10,3 +10,15 @@ function map(array $arr, callable $callback): array
 }
 $numbers = array(1, 2, 3, 4, 5);
 $squared = map($numbers, fn(int|float $n): int|float => $n ** 2);
+?>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Проверка map</title>
+</head>
+<body>
+    <p>Исходный массив: <?= implode(', ', $numbers) ?></p>
+    <p>Результат: <?= implode(', ', $squared) ?></p>
+</body>
+</html>
