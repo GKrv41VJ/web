@@ -1,4 +1,5 @@
 <?php
+date_default_timezone_set('Europe/Moscow');
 $now = time();
 $birthday = strtotime('2027-05-11');
 $hour = getdate()['hours'];
@@ -27,16 +28,23 @@ $hour = getdate()['hours'];
 
 	echo "<p>$welcome</p>";
 
-	setlocale(LC_ALL, 'ru_RU.UTF-8');
-	$fmt = datefmt_create(
-		'ru_RU',
-		IntlDateFormatter::FULL,
-		IntlDateFormatter::MEDIUM,
-		null,
-		IntlDateFormatter::GREGORIAN,
-		"'Сегодня' d MMMM y 'года,' EEEE HH:mm:ss"
-	);
-	echo '<p>' . datefmt_format($fmt, $now) . '</p>';
+	$months = [
+		1 => 'января', 2 => 'февраля', 3 => 'марта', 4 => 'апреля',
+		5 => 'мая', 6 => 'июня', 7 => 'июля', 8 => 'августа',
+		9 => 'сентября', 10 => 'октября', 11 => 'ноября', 12 => 'декабря'
+	];
+	$daysOfWeek = [
+		'воскресенье', 'понедельник', 'вторник', 'среда',
+		'четверг', 'пятница', 'суббота'
+	];
+
+	$d = date('j', $now);
+	$m = $months[(int)date('n', $now)];
+	$y = date('Y', $now);
+	$w = $daysOfWeek[(int)date('w', $now)];
+	$t = date('H:i:s', $now);
+
+	echo "<p>Сегодня $d $m $y года, $w $t</p>";
 
 	$diff = $birthday - $now;
 	$days = floor($diff / 86400);
