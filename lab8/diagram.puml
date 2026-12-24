@@ -1,0 +1,9 @@
+@startuml
+entity "msgs" as msgs {
+  * id : SERIAL <<PK>>
+  --
+  * name : VARCHAR(100)
+  * email : VARCHAR(100)
+  * msg : TEXT
+}
+@enduml
